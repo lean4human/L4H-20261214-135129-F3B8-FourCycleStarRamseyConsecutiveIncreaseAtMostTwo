@@ -9,5 +9,37 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-135129-F3B8-FourCycleStarRamseyConsecutiveIncreaseAtMostTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "f7077a28cc6119edd97ce5d571cdd07de080ddf8d84e105cf374881e36125764",
+      "source": {
+        "revision": "f9d46c3bd69203821321cd06791dcf381ce066e0",
+        "path": "README.md",
+        "sha256": "1e047f34a0159e88ccc60e44422bdc0ec03209c63d13515ab7a332aa59319bcd",
+        "authors": [
+          "S. A. Burr",
+          "Paul Erdős",
+          "R. J. Faudree",
+          "C. C. Rousseau",
+          "R. H. Schelp"
+        ],
+        "locator": "Section 4, p. 89, the final question immediately before the references.\n第 4 节第 89 页，参考文献之前的最后一个问题。",
+        "prior_credit": "The five authors pose the question in 1989. Guantao Chen proved the bound in 1997. The Erdos Lean project supplies a formal proof for every positive index based on the friendship theorem.\n\n五位作者于 1989 年提出此问。陈冠涛于 1997 年证明该界。Erdos Lean 项目依托友谊定理，给出涵盖每个正整数下标的形式化证明。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Is it true that for every positive integer $n$, the inequality $f(n+1)\\le f(n)+2$ holds?",
+          "title": "Consecutive four-cycle versus star Ramsey numbers increase by at most two",
+          "value": "The target fixes the uniform increment bound over positive star sizes and gives a closed statement for checking the formal proof."
+        },
+        "zh": {
+          "statement": "是否对每个正整数 $n$，都有 $f(n+1)\\le f(n)+2$？",
+          "title": "四圈对星图的相邻 Ramsey 数增量至多为二",
+          "value": "该目标固定正整数叶子数上的统一增量上界，便于核验已有形式化证明。"
+        }
+      }
+    }
+  }
 }
