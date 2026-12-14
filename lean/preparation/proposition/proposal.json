@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $C_4$ be the cycle on four vertices and let $S_n=K_{1,n}$ be the star with $n$ leaves and $n+1$ vertices.",
+      "id": "en-cycle-and-star",
+      "lean_fragment": "    SimpleGraph.IsContained (SimpleGraph.cycleGraph 4) G ∨\n      SimpleGraph.IsContained (completeBipartiteGraph (Fin 1) (Fin n)) Gᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $f(n)=R(C_4,S_n)$ for the least $N$",
+      "id": "en-least-order",
+      "lean_fragment": "noncomputable def fourCycleStarRamsey (n : ℕ) : ℕ :=\n  sInf {N : ℕ | ∀ G : SimpleGraph (Fin N),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every red–blue edge coloring of the complete graph $K_N$ contains a red copy of $C_4$ or a blue copy of $S_n$.",
+      "id": "en-two-colors",
+      "lean_fragment": "∀ G : SimpleGraph (Fin N),\n    SimpleGraph.IsContained (SimpleGraph.cycleGraph 4) G ∨\n      SimpleGraph.IsContained (completeBipartiteGraph (Fin 1) (Fin n)) Gᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Copies are ordinary subgraphs, so a red four-cycle may have red chords.",
+      "id": "en-ordinary-copies",
+      "lean_fragment": "    SimpleGraph.IsContained (SimpleGraph.cycleGraph 4) G ∨\n      SimpleGraph.IsContained (completeBipartiteGraph (Fin 1) (Fin n)) Gᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every positive integer $n$, the inequality $f(n+1)\\le f(n)+2$ holds?",
+      "id": "en-successor-bound",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → fourCycleStarRamsey (n + 1) ≤ fourCycleStarRamsey n + 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $C_4$ 为四个顶点组成的圈，$S_n=K_{1,n}$ 为有 $n$ 个叶子、共 $n+1$ 个顶点的星图。",
+      "id": "zh-cycle-and-star",
+      "lean_fragment": "    SimpleGraph.IsContained (SimpleGraph.cycleGraph 4) G ∨\n      SimpleGraph.IsContained (completeBipartiteGraph (Fin 1) (Fin n)) Gᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "记 $f(n)=R(C_4,S_n)$ 为满足以下条件的最小整数 $N$。",
+      "id": "zh-least-order",
+      "lean_fragment": "noncomputable def fourCycleStarRamsey (n : ℕ) : ℕ :=\n  sInf {N : ℕ | ∀ G : SimpleGraph (Fin N),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "完全图 $K_N$ 的任意红蓝边染色都含有红色的 $C_4$ 或蓝色的 $S_n$。",
+      "id": "zh-two-colors",
+      "lean_fragment": "∀ G : SimpleGraph (Fin N),\n    SimpleGraph.IsContained (SimpleGraph.cycleGraph 4) G ∨\n      SimpleGraph.IsContained (completeBipartiteGraph (Fin 1) (Fin n)) Gᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "这里的副本是普通子图，红色四圈可以有红色的弦。",
+      "id": "zh-ordinary-copies",
+      "lean_fragment": "    SimpleGraph.IsContained (SimpleGraph.cycleGraph 4) G ∨\n      SimpleGraph.IsContained (completeBipartiteGraph (Fin 1) (Fin n)) Gᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否对每个正整数 $n$，都有 $f(n+1)\\le f(n)+2$？",
+      "id": "zh-successor-bound",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → fourCycleStarRamsey (n + 1) ≤ fourCycleStarRamsey n + 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c25fb0d4be33b2a21b77274a2ac189db8e49880c",
+  "reading": {
+    "en": {
+      "contribution": "This entry records the original adjacent-increment question as a standalone bilingual statement and a closed Lean proposition with the complete two-color Ramsey definition.",
+      "credit": "S. A. Burr, Paul Erdős, R. J. Faudree, C. C. Rousseau and R. H. Schelp posed the question in 1989. Guantao Chen proved the bound in 1997. The pinned Erdos Lean theorem formalizes it for every positive index.",
+      "motivation": "The last paragraph of the 1989 chapter asks how the four-cycle versus star Ramsey number changes when one leaf is added. A uniform bound of two constrains the change at every positive star size.",
+      "statement": "Is it true that for every positive integer $n$, the inequality $f(n+1)\\le f(n)+2$ holds?",
+      "title": "Consecutive four-cycle versus star Ramsey numbers increase by at most two"
+    },
+    "zh": {
+      "contribution": "本条目登记原文相邻增量子问，给出完整的双语题面和 Lean 闭合命题，其中明确写出完全图二色 Ramsey 数的定义。",
+      "credit": "Burr、Erdős、Faudree、Rousseau 和 Schelp 五位作者于 1989 年提出此问。陈冠涛于 1997 年证明该界。固定版本的 Erdos Lean 定理覆盖每个正整数下标。",
+      "motivation": "1989 年原文在结尾询问，给星图增加一个叶子时，四圈对星图的 Ramsey 数会怎样变化。增量至多为二的统一上界适用于每个正整数叶子数。",
+      "statement": "是否对每个正整数 $n$，都有 $f(n+1)\\le f(n)+2$？",
+      "title": "四圈对星图的相邻 Ramsey 数增量至多为二"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-135129-F3B8-FourCycleStarRamseyConsecutiveIncreaseAtMostTwo",
+  "review_scope": {
+    "boundary_cases": "n=1 包含在范围内，原刊表给 f(1)=f(2)=4。按冻结定义延拓到零叶时 f(0)=1，所以上界在 n=0 失效。",
+    "correspondence": {
+      "conclusion": "Lean 比较 n+1 片叶子和 n 片叶子的 Ramsey 数，方向为后继至多等于当前值加二。",
+      "correspondence": "固定证明中的 graphRamsey 与冻结 fourCycleStarRamsey 展开后取同一个自然数集合的下确界，证明声明的正性条件与冻结命题一致。",
+      "definitions": "用 SimpleGraph (Fin N) 的边与补边表示完全图红蓝二色，用普通子图副本识别 C₄ 与 K₁,ₙ，再取满足全称着色条件的最小阶。",
+      "hypotheses": "命题中的唯一显式范围条件是 n≥1。完全性、二色互补、有限阶与图的简单性写在 Ramsey 数的定义中。",
+      "reviewer": "site-review-c8-i_wUzbISRQWTlShBIy0-Un-bBlw0IE5i2OPIMXRU",
+      "scope": "范围为原刊相邻增量子问。原句另问等值下标是否无限且自然密度为零。最小度渐近问题在第 4 节前一段提出。",
+      "source_statement": "原刊第 4 节最后一句的后半部分询问 f(n+1)≤f(n)+2 是否对所有下标成立。印本第 80 页给出的星图下标从 1 开始。"
+    },
+    "dependencies": "目标直接导入 Mathlib。固定的外部证明使用同定义的 Erdos.Ramsey 及 Mathlib 的友谊定理。本站正式 CI 与证明回执待验。",
+    "domains": "星图下标和宿主顶点数取自然数，着色图顶点域为 Fin N。全称增量命题的下标从 1 开始，星图阶数是叶子数加一。",
+    "nonvacuity": "在 2n+2 阶没有蓝色 n 叶星时，红度至少 n+2，任意两顶点有至少两个共同红邻点，给出红四圈。因此最小阶所在集合非空。",
+    "preparer": "site-publication-c25fb0d4be33b2a21b77274a2ac189db8e49880c",
+    "reviewer": "site-review-c8-i_wUzbISRQWTlShBIy0-Un-bBlw0IE5i2OPIMXRU",
+    "source_sha256": "5bf7ee90022fe362a0705ff45ce2abdde03d375e0356ad6d2edde7c7c7e29010",
+    "target_digest": "f7077a28cc6119edd97ce5d571cdd07de080ddf8d84e105cf374881e36125764"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. A. Burr",
+      "Paul Erdős",
+      "R. J. Faudree",
+      "C. C. Rousseau",
+      "R. H. Schelp"
+    ],
+    "locator": "Section 4, p. 89, the final question immediately before the references.\n第 4 节第 89 页，参考文献之前的最后一个问题。",
+    "path": "README.md",
+    "prior_credit": "The five authors pose the question in 1989. Guantao Chen proved the bound in 1997. The Erdos Lean project supplies a formal proof for every positive index based on the friendship theorem.\n\n五位作者于 1989 年提出此问。陈冠涛于 1997 年证明该界。Erdos Lean 项目依托友谊定理，给出涵盖每个正整数下标的形式化证明。",
+    "revision": "c25fb0d4be33b2a21b77274a2ac189db8e49880c",
+    "sha256": "5bf7ee90022fe362a0705ff45ce2abdde03d375e0356ad6d2edde7c7c7e29010"
+  },
+  "source_digest": "5bf7ee90022fe362a0705ff45ce2abdde03d375e0356ad6d2edde7c7c7e29010",
+  "sources": {
+    "README.md": {
+      "sha256": "5bf7ee90022fe362a0705ff45ce2abdde03d375e0356ad6d2edde7c7c7e29010"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def fourCycleStarRamsey (n : ℕ) : ℕ :=\n  sInf {N : ℕ | ∀ G : SimpleGraph (Fin N),\n    SimpleGraph.IsContained (SimpleGraph.cycleGraph 4) G ∨\n      SimpleGraph.IsContained (completeBipartiteGraph (Fin 1) (Fin n)) Gᶜ}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → fourCycleStarRamsey (n + 1) ≤ fourCycleStarRamsey n + 2\n",
+    "state": "preparing",
+    "target_digest": "f7077a28cc6119edd97ce5d571cdd07de080ddf8d84e105cf374881e36125764"
+  },
+  "target_id": "proposition"
+}
