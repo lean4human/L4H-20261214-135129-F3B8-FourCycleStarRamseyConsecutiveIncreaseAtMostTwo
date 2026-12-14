@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=1 the star consists of one edge. At n=2 it is a path on three vertices. The four-cycle has four vertices for both indices.",
+      "clause": "en-cycle-and-star",
+      "conclusion": "The left occurrence in red is C₄ and the right occurrence in blue is the n-leaf star. At the successor the blue star has one extra leaf.",
+      "definitions": "The cycle has vertex set Fin 4 and the edges of a four-cycle. The bipartite graph on Fin 1 and Fin n has exactly one center and n leaves.",
+      "dependencies": "Mathlib supplies cycleGraph, completeBipartiteGraph, Fin, and containment. The Ramsey definition uses their ordinary graph meanings.",
+      "hypotheses": "The star parameter counts leaves and the Ramsey predicate is evaluated on finite simple graphs. The target supplies positivity for the index.",
+      "nonvacuity": "At every n≥1 both patterns are actual finite graphs. The complete red graph on four vertices contains the left pattern.",
+      "quantifiers": "At every positive star index the left graph is fixed and the right graph depends on the index. The same definitions are used at its successor.",
+      "scope_and_credit": "The five authors use C₄ and K₁,ₙ in the definition of f on printed page 88. Their table on page 80 uses the leaf index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n≥1 the graph on zero vertices cannot contain either pattern, so N=0 is never a qualifying order in the claimed range.",
+      "clause": "en-least-order",
+      "conclusion": "The resulting natural number is the least order forcing a red C₄ or blue n-leaf star under every coloring.",
+      "definitions": "fourCycleStarRamsey takes sInf of the set of Ramsey orders. In the naturals sInf is the least member when that set is nonempty.",
+      "dependencies": "The nonempty-set interpretation follows from the well-order of ℕ. Erdos552.lean lines 111–142 give the finite bound and lines 198–202 use Nat.sInf_mem.",
+      "hypotheses": "Finiteness of the orders and the nonemptiness of the Ramsey set support the minimum. Positive n is imposed in the comparison.",
+      "nonvacuity": "On 2n+2 vertices, absence of a blue star forces red degree at least n+2. Two vertices then have two red common neighbors, yielding C₄.",
+      "quantifiers": "For each natural star parameter the set ranges over natural graph orders N. Its membership condition quantifies over every graph of order N.",
+      "scope_and_credit": "Printed pages 79–80 define the Ramsey number by the smallest forcing order. Erdos/Ramsey.lean lines 21–23 use the same set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty red graph represents an all-blue coloring and the complete red graph represents an all-red coloring. Both are included.",
+      "clause": "en-two-colors",
+      "conclusion": "For each coloring the disjunction requires a four-cycle in the red graph or an n-leaf star in the blue graph. Both copies may occur.",
+      "definitions": "G is a simple graph on Fin N. Gᶜ contains the distinct vertex pairs whose edges are missing from G, giving the complementary color.",
+      "dependencies": "SimpleGraph complement has no loops and partitions the unordered distinct vertex pairs with the red graph. The graph order is fixed by Fin N.",
+      "hypotheses": "The underlying graph is complete and each edge between two distinct vertices receives exactly one of the two colors.",
+      "nonvacuity": "For any N there is a red graph to test, including the empty and complete edge sets. Relabeling N vertices by Fin N preserves the copies.",
+      "quantifiers": "At every proposed order N, the universal graph quantifier ranges over all red edge sets. The corresponding blue graph is determined by each choice.",
+      "scope_and_credit": "The red and blue edge-subgraphs are explicit on printed page 80. The two-color representation is documented in Erdos/Ramsey.lean lines 13–23.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 a single blue edge realizes K₁,₁. Additional edges between blue leaves for n≥2 leave the star copy valid.",
+      "clause": "en-ordinary-copies",
+      "conclusion": "A red K₄ contains a red C₄ using its four cyclic edges. A blue center with n distinct blue neighbors contains K₁,ₙ.",
+      "definitions": "SimpleGraph.IsContained requires an injective graph homomorphism. Edges outside the pattern, including chords, may also occur among the image vertices.",
+      "dependencies": "The proof uses star copies witnessed by distinct neighbors and cycle copies witnessed by two distinct common neighbors of a vertex pair.",
+      "hypotheses": "Host graphs are simple. The injection keeps the four cycle vertices distinct and keeps the star center distinct from every leaf.",
+      "nonvacuity": "The red clique on four vertices meets the cycle condition even with both chords. The blue clique on n+1 vertices meets the star condition.",
+      "quantifiers": "Each containment claim supplies an injective vertex map from the corresponding finite pattern, preserving all edges of that pattern.",
+      "scope_and_credit": "The source uses ordinary copies in the two-color Ramsey definition. The pinned Erdos552.lean constructs such copies in lines 30–103.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The printed table gives f(1)=f(2)=4. The natural extension has f(0)=1 and f(1)=4, which violates the inequality at zero.",
+      "clause": "en-successor-bound",
+      "conclusion": "The successor value f(n+1) is at most f(n)+2. With the monotonicity from star containment this is an upper bound of two on the increment.",
+      "definitions": "The expressions at n and n+1 are the Ramsey numbers for the same four-cycle and the corresponding two successive star leaf counts.",
+      "dependencies": "The closed target expands only the stated Ramsey function. The pinned proof adds a finite graph argument and applies the friendship theorem.",
+      "hypotheses": "Positivity is the only index condition. The comparison does not assume that an equality of successive values occurs or has any density.",
+      "nonvacuity": "Positive indices satisfy the antecedent, starting at n=1. The Ramsey set has a member at both indices by the bound on 2n+2 vertices.",
+      "quantifiers": "The target quantifies over every natural n and puts 1≤n in the antecedent. Thus every positive index has the same uniform bound.",
+      "scope_and_credit": "The five authors ask this on printed page 89. Chen is credited for the 1997 result, and the pinned Erdos Lean theorem covers all positive indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the star consists of one edge. At n=2 it is a path on three vertices. The four-cycle has four vertices for both indices.",
+      "clause": "zh-cycle-and-star",
+      "conclusion": "The left occurrence in red is C₄ and the right occurrence in blue is the n-leaf star. At the successor the blue star has one extra leaf.",
+      "definitions": "The cycle has vertex set Fin 4 and the edges of a four-cycle. The bipartite graph on Fin 1 and Fin n has exactly one center and n leaves.",
+      "dependencies": "Mathlib supplies cycleGraph, completeBipartiteGraph, Fin, and containment. The Ramsey definition uses their ordinary graph meanings.",
+      "hypotheses": "The star parameter counts leaves and the Ramsey predicate is evaluated on finite simple graphs. The target supplies positivity for the index.",
+      "nonvacuity": "At every n≥1 both patterns are actual finite graphs. The complete red graph on four vertices contains the left pattern.",
+      "quantifiers": "At every positive star index the left graph is fixed and the right graph depends on the index. The same definitions are used at its successor.",
+      "scope_and_credit": "The five authors use C₄ and K₁,ₙ in the definition of f on printed page 88. Their table on page 80 uses the leaf index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n≥1 the graph on zero vertices cannot contain either pattern, so N=0 is never a qualifying order in the claimed range.",
+      "clause": "zh-least-order",
+      "conclusion": "The resulting natural number is the least order forcing a red C₄ or blue n-leaf star under every coloring.",
+      "definitions": "fourCycleStarRamsey takes sInf of the set of Ramsey orders. In the naturals sInf is the least member when that set is nonempty.",
+      "dependencies": "The nonempty-set interpretation follows from the well-order of ℕ. Erdos552.lean lines 111–142 give the finite bound and lines 198–202 use Nat.sInf_mem.",
+      "hypotheses": "Finiteness of the orders and the nonemptiness of the Ramsey set support the minimum. Positive n is imposed in the comparison.",
+      "nonvacuity": "On 2n+2 vertices, absence of a blue star forces red degree at least n+2. Two vertices then have two red common neighbors, yielding C₄.",
+      "quantifiers": "For each natural star parameter the set ranges over natural graph orders N. Its membership condition quantifies over every graph of order N.",
+      "scope_and_credit": "Printed pages 79–80 define the Ramsey number by the smallest forcing order. Erdos/Ramsey.lean lines 21–23 use the same set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty red graph represents an all-blue coloring and the complete red graph represents an all-red coloring. Both are included.",
+      "clause": "zh-two-colors",
+      "conclusion": "For each coloring the disjunction requires a four-cycle in the red graph or an n-leaf star in the blue graph. Both copies may occur.",
+      "definitions": "G is a simple graph on Fin N. Gᶜ contains the distinct vertex pairs whose edges are missing from G, giving the complementary color.",
+      "dependencies": "SimpleGraph complement has no loops and partitions the unordered distinct vertex pairs with the red graph. The graph order is fixed by Fin N.",
+      "hypotheses": "The underlying graph is complete and each edge between two distinct vertices receives exactly one of the two colors.",
+      "nonvacuity": "For any N there is a red graph to test, including the empty and complete edge sets. Relabeling N vertices by Fin N preserves the copies.",
+      "quantifiers": "At every proposed order N, the universal graph quantifier ranges over all red edge sets. The corresponding blue graph is determined by each choice.",
+      "scope_and_credit": "The red and blue edge-subgraphs are explicit on printed page 80. The two-color representation is documented in Erdos/Ramsey.lean lines 13–23.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 a single blue edge realizes K₁,₁. Additional edges between blue leaves for n≥2 leave the star copy valid.",
+      "clause": "zh-ordinary-copies",
+      "conclusion": "A red K₄ contains a red C₄ using its four cyclic edges. A blue center with n distinct blue neighbors contains K₁,ₙ.",
+      "definitions": "SimpleGraph.IsContained requires an injective graph homomorphism. Edges outside the pattern, including chords, may also occur among the image vertices.",
+      "dependencies": "The proof uses star copies witnessed by distinct neighbors and cycle copies witnessed by two distinct common neighbors of a vertex pair.",
+      "hypotheses": "Host graphs are simple. The injection keeps the four cycle vertices distinct and keeps the star center distinct from every leaf.",
+      "nonvacuity": "The red clique on four vertices meets the cycle condition even with both chords. The blue clique on n+1 vertices meets the star condition.",
+      "quantifiers": "Each containment claim supplies an injective vertex map from the corresponding finite pattern, preserving all edges of that pattern.",
+      "scope_and_credit": "The source uses ordinary copies in the two-color Ramsey definition. The pinned Erdos552.lean constructs such copies in lines 30–103.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The printed table gives f(1)=f(2)=4. The natural extension has f(0)=1 and f(1)=4, which violates the inequality at zero.",
+      "clause": "zh-successor-bound",
+      "conclusion": "The successor value f(n+1) is at most f(n)+2. With the monotonicity from star containment this is an upper bound of two on the increment.",
+      "definitions": "The expressions at n and n+1 are the Ramsey numbers for the same four-cycle and the corresponding two successive star leaf counts.",
+      "dependencies": "The closed target expands only the stated Ramsey function. The pinned proof adds a finite graph argument and applies the friendship theorem.",
+      "hypotheses": "Positivity is the only index condition. The comparison does not assume that an equality of successive values occurs or has any density.",
+      "nonvacuity": "Positive indices satisfy the antecedent, starting at n=1. The Ramsey set has a member at both indices by the bound on 2n+2 vertices.",
+      "quantifiers": "The target quantifies over every natural n and puts 1≤n in the antecedent. Thus every positive index has the same uniform bound.",
+      "scope_and_credit": "The five authors ask this on printed page 89. Chen is credited for the 1997 result, and the pinned Erdos Lean theorem covers all positive indices.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4d158ae1ef7aee20f2a8de4f3064b89d8bc679ab9054ba0b1ecebe00e8cac87f",
+  "repository": "lean4human/L4H-20261214-135129-F3B8-FourCycleStarRamseyConsecutiveIncreaseAtMostTwo",
+  "reviewer_operation": "site-review-c8-i_wUzbISRQWTlShBIy0-Un-bBlw0IE5i2OPIMXRU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "印本第 79–80 页说明最小阶与完全图二色定义，表格从 n=1 起按叶子计数。第 88 页定义 f，第 89 页末段在询问等值下标的无穷性及自然密度后，接着询问统一的相邻上界。冻结目标完整表达后一个问句的肯定命题，双语正文和 Lean 覆盖所有正整数下标。陈冠涛的书面结果归功经指定版本的 Boza 与《Small Ramsey Numbers》核对。固定 Erdos Lean 声明按展开定义给出同一范围的肯定方向，管理同版已保存该解答角色。本站正式回执待验。",
+  "source_digest": "5bf7ee90022fe362a0705ff45ce2abdde03d375e0356ad6d2edde7c7c7e29010",
+  "target_id": "proposition"
+}
