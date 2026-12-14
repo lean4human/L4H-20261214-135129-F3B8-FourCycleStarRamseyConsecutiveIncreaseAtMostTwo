@@ -18,13 +18,13 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.FiniteField
 - A `Friendship` graph is one in which any two distinct vertices have exactly one neighbor in common
 - A `Politician`, at least in the context of this problem, is a vertex in a graph which is adjacent
   to every other vertex.
-- The friendship theorem (Erdős, Rényi, Sós 1966) states that every finite friendship graph has a
-  politician.
+- The friendship theorem (Erdős, Rényi, Sós 1966) states that every finite nonempty friendship graph
+  has a politician.
 
 ## Proof outline
 The proof revolves around the theory of adjacency matrices, although some steps could equivalently
 be phrased in terms of counting walks.
-- Assume `G` is a finite friendship graph.
+- Assume `G` is a finite nonempty friendship graph.
 - First we show that any two nonadjacent vertices have the same degree
 - Assume for contradiction that `G` does not have a politician.
 - Conclude from the last two points that `G` is `d`-regular for some `d : ℕ`.
@@ -207,7 +207,7 @@ theorem card_of_regular (hd : G.IsRegularOfDegree d) : d + (Fintype.card V - 1) 
         exact Nat.add_comm _ _
   have hvec : G.adjMatrix ℕ *ᵥ Function.const V 1 = Function.const V d := by
     funext w
-    simpa only [mul_one, Function.const_apply] using
+    simpa only [mul_one, Function.const_apply, Nat.cast_id] using
       (adjMatrix_mulVec_const_apply_of_regular (α := ℕ) (a := 1) (v := w) hd)
   calc
     d + (Fintype.card V - 1) = ((G.adjMatrix ℕ ^ 2) *ᵥ Function.const V 1) v := by
@@ -215,7 +215,7 @@ theorem card_of_regular (hd : G.IsRegularOfDegree d) : d + (Fintype.card V - 1) 
       simpa only [mulVec, dotProduct, of_apply, Function.const_apply, mul_one, Nat.cast_id]
         using hrow.symm
     _ = d * d := by
-      rw [sq, ← mulVec_mulVec, hvec, adjMatrix_mulVec_const_apply_of_regular hd]
+      rw [sq, ← mulVec_mulVec, hvec, adjMatrix_mulVec_const_apply_of_regular hd, Nat.cast_id]
 
 open scoped Classical in
 include hG in
